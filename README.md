@@ -1,4 +1,4 @@
-# victorialogs-fixture-seed
+# victorialogs-fixture
 
 Seeds VictoriaLogs with a deterministic corpus of realistic, labeled log lines. One shot: generate, insert, exit.
 
@@ -19,7 +19,7 @@ This tool has been tested with VictoriaLogs v1.52.0 in cluster mode.
 Point it at a jsonline insert endpoint:
 
 ```
-$ victorialogs-fixture-seed -addr http://127.0.0.1:9481/insert/jsonline
+$ victorialogs-fixture -addr http://127.0.0.1:9481/insert/jsonline
 seeded 100000/1000000 lines to http://127.0.0.1:9481/insert/jsonline?_stream_fields=service%2Chost (window=24h0m0s seed=1)
 seeded 200000/1000000 lines to http://127.0.0.1:9481/insert/jsonline?_stream_fields=service%2Chost (window=24h0m0s seed=1)
 ...
@@ -37,8 +37,8 @@ Each generated line has this shape:
 `-tenant` selects the tenant to ingest into, as `accountID` or `accountID:projectID` (sent as the `AccountID` and `ProjectID` request headers). Without it the corpus goes to the default tenant. One run seeds one tenant, and the same seed produces the same lines in whichever tenant it is pointed at, so give each tenant its own seed when the corpora should be distinguishable:
 
 ```
-$ victorialogs-fixture-seed -addr http://127.0.0.1:9481/insert/jsonline -tenant 1 -seed 1
-$ victorialogs-fixture-seed -addr http://127.0.0.1:9481/insert/jsonline -tenant 2 -seed 2
+$ victorialogs-fixture -addr http://127.0.0.1:9481/insert/jsonline -tenant 1 -seed 1
+$ victorialogs-fixture -addr http://127.0.0.1:9481/insert/jsonline -tenant 2 -seed 2
 ```
 
 Run with `-help` for the full list of options.
